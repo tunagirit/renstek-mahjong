@@ -71,7 +71,7 @@ Akış: özellikler → tasarım seçimi → sesleri dinletme → oynanabilir s�
 - Seçilen tasarım: A Karo (`tasarim/solitaire.html`, 2027-01-01). Mağaza taslağı: `tasarim/solitaire-magaza.html` (12 kart paketi, 12 kart arkası, 12 renk, 6 masa).
 
 ## Mahjong
-- Taş eşleştirme (solitaire). Sekiz diziliş (`Board`): Kaplumbağa 144, Piramit 120, Kale 104, Kelebek 114, Baklava 140, Halka 136, Yıldız 112, Köprü 72 taş. Kilitli bölüm yok, seçim penceresinde diziliş ve seviye birlikte seçilir.
+- Taş eşleştirme (solitaire). Sekiz diziliş (`Board`): Kaplumbağa 144, Piramit 120, Kale 104, Kelebek 114, Baklava 140, Halka 136, Yıldız 112, Köprü 72 taş. Kilitli bölüm yok, seçim penceresinde diziliş ve seviye birlikte seçilir; zar tuşu başka bir dizilişi rastgele seçer.
 - Her tahta çözülebilir: taşlar sırayla kaldırılabilecek çiftler halinde dizilir. Karıştırma da aynı yolla yapılır; kalan taşlar üst üsteyse ve çözülmüyorsa taşlar tabana iner. `deal` değişirse eski kayıtlar ve günlük bulmacalar başka tahta verir.
 - Seviye taş çeşidiyle ayarlanır (`COPIES`: çeşit başına taş), Kolay ve Uzman ayrıca birkaç dağıtım arasından rastgele oynayınca en çok ve en az çözüleni alır.
 - Çiçekler kendi aralarında, mevsimler kendi aralarında eşleşir.

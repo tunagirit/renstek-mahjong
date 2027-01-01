@@ -15,7 +15,7 @@ import renstek.core.Shell;
 
 /** Mahjong'un ekranları (Karo tasarımı). Kuralları Board ve Game bilir. */
 final class App extends Shell {
-    static final String VERSION = "0.1.0";
+    static final String VERSION = "0.1.1";
     private static final int LAYOUT = 10, DAILY = 11, STUCK = 12;
     private static final int PLAN = 100, LEVEL = 101, DAY = 102, RESUME = 103, TOOL = 104, RESTART = 105, PIECE = 106, AGAIN = 107, STAT = 108, ZOOM = 109;
     private static final int UNDO = 0, REDO = 1, SHUFFLE = 2, HINT = 3;
@@ -34,6 +34,7 @@ final class App extends Shell {
 
     private final Path again = path("M 19 3.500 L 19 8 L 14.500 8 M 19 8 C 15 2 4 3 4 12 C 4 21 17 23 20 14"),
             mixer = path("M 3 7 L 7 7 C 13 7 11 17 17 17 L 21 17 M 3 17 L 7 17 C 9 17 10 15.800 10.800 14.300 M 13.200 9.700 C 14 8.200 15 7 17 7 L 21 7 M 18.500 4 L 21.500 7 L 18.500 10 M 18.500 14 L 21.500 17 L 18.500 20"),
+            die = path("M 7.500 3.500 L 16.500 3.500 C 20.500 3.500 20.500 3.500 20.500 7.500 L 20.500 16.500 C 20.500 20.500 20.500 20.500 16.500 20.500 L 7.500 20.500 C 3.500 20.500 3.500 20.500 3.500 16.500 L 3.500 7.500 C 3.500 3.500 3.500 3.500 7.500 3.500 Z O 8.500 8.500 0.600 O 15.500 8.500 0.600 O 12 12 0.600 O 8.500 15.500 0.600 O 15.500 15.500 0.600"),
             stone = path("M 6 3 L 18 3 L 18 21 L 6 21 Z M 12 7 L 12 17 M 9 9.500 L 15 9.500 L 15 13 L 9 13 Z"), desk = path("M 3 6 L 21 6 L 21 18 L 3 18 Z M 3 14 L 21 14"),
             lens = path("M 15.500 15.500 L 21 21 O 10.500 10.500 7 M 7.500 10.500 L 13.500 10.500"), plus = path("M 10.500 7.500 L 10.500 13.500");
 
@@ -609,6 +610,8 @@ final class App extends Shell {
     protected void action(int id, int a) {
         switch (id) {
             case PLAN:
+                // Zar: şu ankinden başka bir diziliş
+                if (a < 0) a = (layout + 1 + (int) (Math.random() * (Board.LAYOUTS - 1))) % Board.LAYOUTS;
                 layout = statLayout = a;
                 store.put("layout", a);
                 break;
@@ -930,8 +933,12 @@ final class App extends Shell {
     /** Diziliş seçimi; seviyeye dokununca oyun başlar. */
     private void plans(float l, float y, float r, float h, boolean tight) {
         float u = dp * Math.min(1, h / ((tight ? 270 : 372) * dp)), cell = (tight ? 84 : 92) * u, w = (r - l + 8 * u) / 4;
-        float side = text(name(layout), r - 4 * u, y + 14 * u, 16 * u, mine, RIGHT, bold, (r - l) * .5f);
-        text(t("layout"), l + 4 * u, y + 14 * u, 20 * u, ink, LEFT, bold, r - l - side - 24 * u);
+        float s = 48 * u, x = r - s;
+        box(x, y - 7 * u, r, y + 35 * u, 13 * u, pressed(PLAN, -1) ? mix(tile, ink, .1f) : tile);
+        icon(die, r - s / 2, y + 14 * u, 25 * u, mine);
+        hit(x - 6 * u, y - 14 * u, r + 6 * u, y + 38 * u, PLAN, -1, false);
+        float side = text(name(layout), x - 12 * u, y + 14 * u, 16 * u, mine, RIGHT, bold, (r - l - s) * .5f);
+        text(t("layout"), l + 4 * u, y + 14 * u, 20 * u, ink, LEFT, bold, x - l - side - 28 * u);
         y += (tight ? 40 : 44) * u;
         for (int i = 0; i < Board.LAYOUTS; i++) {
             float a = l + i % 4 * w, t = y + i / 4 * cell;
