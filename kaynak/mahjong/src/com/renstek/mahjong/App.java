@@ -15,7 +15,7 @@ import renstek.core.Shell;
 
 /** Mahjong'un ekranları (Karo tasarımı). Kuralları Board ve Game bilir. */
 final class App extends Shell {
-    static final String VERSION = "0.1.1";
+    static final String VERSION = "0.1.2";
     private static final int LAYOUT = 10, DAILY = 11, STUCK = 12;
     private static final int PLAN = 100, LEVEL = 101, DAY = 102, RESUME = 103, TOOL = 104, RESTART = 105, PIECE = 106, AGAIN = 107, STAT = 108, ZOOM = 109;
     private static final int UNDO = 0, REDO = 1, SHUFFLE = 2, HINT = 3;

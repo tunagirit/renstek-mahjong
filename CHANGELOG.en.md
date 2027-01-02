@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2] – 2027-01-02
+
+- On old phones (Android 1.1 – 4.4) the app is now called just "Mahjong", without "Legacy".
+- Opening and closing the game again and again no longer leaves sound and save tasks behind, which could silence the sound on old phones.
+- No sound or vibration while the game is in the background.
+- Fixed a case where the clock could stay stopped after coming back to the app.
+- Holding the confirm key on a keyboard or remote presses a button only once.
+
 ## [0.1.1] – 2027-01-01
 
 - Dice button in the new game window: picks a random layout
